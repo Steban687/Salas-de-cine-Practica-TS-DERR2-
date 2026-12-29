@@ -35,7 +35,7 @@ globalThis.tailwind.config = {
         'light-surface': '#FAF7F2',
         'light-surface-dim': '#E8E0D5',
         'light-surface-bright': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-lowest': '#9AA5B1',
         'light-surface-container-low': '#F5EFE6',
         'light-surface-container': '#EFE7DB',
         'light-surface-container-high': '#E7DDD0',
@@ -155,10 +155,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
-    .seat-grid {
-      display: grid;
-      grid-template-columns: repeat(var(--hall-cols, 10), minmax(0, 1fr));
-    }
     .screen-arc {
       border-top-left-radius: 9999px;
       border-top-right-radius: 9999px;
@@ -306,10 +302,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Proportional Seat Map Container -->
-        <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col items-center justify-center gap-gutter-sm flex-1">
-          <div class="w-4/5 h-2 bg-light-outline screen-arc opacity-70"></div>
-          <span class="font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">Pantalla IMAX 24m</span>
-          <div id="seat-map-sala-1" data-seat-container="sala-1" class="w-full seat-grid gap-gutter-xs mt-gutter-xs" style="--hall-cols: 20;"></div>
+        <div class="bg-slate-950 rounded p-gutter-md flex flex-col items-center justify-center gap-gutter-sm flex-1">
+          <div class="w-4/5 h-2 bg-sky-200 screen-arc shadow-[0_12px_40px_rgba(56,189,248,0.65)]"></div>
+          <span class="font-label text-label-sm text-slate-300 tracking-wider uppercase" data-design-text-token="label-sm">Pantalla IMAX 24m</span>
+          <div id="seat-map-sala-1" data-seat-container="sala-1" class="w-full flex flex-col gap-1 p-1 mt-gutter-xs overflow-x-auto"></div>
         </div>
 
         <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
@@ -344,10 +340,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
-            <div class="w-3/4 h-1.5 bg-light-outline screen-arc opacity-60"></div>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Puerta B · 16m × 14m</span>
-            <div id="seat-map-sala-2" data-seat-container="sala-2" class="w-full seat-grid gap-gutter-xs" style="--hall-cols: 14;"></div>
+          <div class="bg-slate-950 rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
+            <div class="w-3/4 h-1.5 bg-sky-200 screen-arc shadow-[0_12px_40px_rgba(56,189,248,0.65)]"></div>
+            <span class="font-label text-label-sm text-slate-300" data-design-text-token="label-sm">Puerta B · 16m × 14m</span>
+            <div id="seat-map-sala-2" data-seat-container="sala-2" class="w-full flex flex-col gap-1 p-1 overflow-x-auto"></div>
           </div>
         </section>
 
@@ -372,10 +368,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
-            <div class="w-2/3 h-1.5 bg-light-outline screen-arc opacity-60"></div>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Puerta C · 9m × 8m</span>
-            <div id="seat-map-sala-3" data-seat-container="sala-3" class="w-3/4 mx-auto seat-grid gap-gutter-xs" style="--hall-cols: 8;"></div>
+          <div class="bg-slate-950 rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
+            <div class="w-2/3 h-1.5 bg-sky-200 screen-arc shadow-[0_12px_40px_rgba(56,189,248,0.65)]"></div>
+            <span class="font-label text-label-sm text-slate-300" data-design-text-token="label-sm">Puerta C · 9m × 8m</span>
+            <div id="seat-map-sala-3" data-seat-container="sala-3" class="w-full flex flex-col gap-1 p-1 overflow-x-auto"></div>
           </div>
         </section>
 
@@ -400,10 +396,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
-            <div class="w-11/12 h-1.5 bg-light-outline screen-arc opacity-60"></div>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Puerta D · 20m × 9m</span>
-            <div id="seat-map-sala-4" data-seat-container="sala-4" class="w-full seat-grid gap-gutter-xs" style="--hall-cols: 16;"></div>
+          <div class="bg-slate-950 rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
+            <div class="w-11/12 h-1.5 bg-sky-200 screen-arc shadow-[0_12px_40px_rgba(56,189,248,0.65)]"></div>
+            <span class="font-label text-label-sm text-slate-300" data-design-text-token="label-sm">Puerta D · 20m × 9m</span>
+            <div id="seat-map-sala-4" data-seat-container="sala-4" class="w-full flex flex-col gap-1 p-1 overflow-x-auto"></div>
           </div>
         </section>
 
@@ -433,10 +429,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
-            <div class="w-1/2 h-1.5 bg-light-outline screen-arc opacity-60"></div>
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Puerta E · 7m × 6m</span>
-            <div id="seat-map-sala-5" data-seat-container="sala-5" class="w-3/5 mx-auto seat-grid gap-gutter-sm" style="--hall-cols: 6;"></div>
+          <div class="bg-slate-950 rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs flex-1">
+            <div class="w-1/2 h-1.5 bg-sky-200 screen-arc shadow-[0_12px_40px_rgba(56,189,248,0.65)]"></div>
+            <span class="font-label text-label-sm text-slate-300" data-design-text-token="label-sm">Puerta E · 7m × 6m</span>
+            <div id="seat-map-sala-5" data-seat-container="sala-5" class="w-full flex flex-col gap-1 p-1 overflow-x-auto"></div>
           </div>
         </section>
 
@@ -458,9 +454,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Inline Interactive Script (TS-ready DOM contract) -->
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-  <script src="logica.js"></script>
+<script type="module" src="/lobby.tsx"></script>
   <div id="like_button_container"></div>
  
 </body></html>

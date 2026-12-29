@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Vite abre la página principal (`index.html`). La demostración individual sigue disponible en `/react.html`. Para generar ambas vistas:
+Vite abre la página principal (`index.html`). La demostración de `CinemaRoom` (selección de asientos, con Tailwind) está en `/react.html`. Para generar ambas vistas:
 
 ```bash
 npm run build

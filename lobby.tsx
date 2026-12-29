@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from 'react';
+import { Fragment, StrictMode, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createSeats, getOccupancy, toggleSeat } from './logic.ts';
@@ -12,6 +12,15 @@ const halls: Hall[] = [
   { id: 'sala-4', name: 'Sala 4 · Panorámica', rows: 6, cols: 16, occupiedCount: 24, seatHeight: 'h-3.5' },
   { id: 'sala-5', name: 'Sala 5 · Micro VIP', rows: 4, cols: 6, occupiedCount: 9, seatHeight: 'h-5' },
 ];
+
+// Columnas después de las cuales va un pasillo
+const aisles: Record<string, number[]> = {
+  'sala-1': [4, 16],
+  'sala-2': [3, 11],
+  'sala-3': [2, 6],
+  'sala-4': [4, 12],
+  'sala-5': [3],
+};
 
 interface HallState {
   hall: Hall;
@@ -141,30 +150,48 @@ function Lobby() {
     };
   }, [hallStates]);
 
+  const renderSeat = (hall: Hall, seat: Seat) => (
+    <button
+      type="button"
+      data-seat-id={seat.id}
+      data-hall-id={hall.id}
+      data-row={seat.row}
+      data-col={seat.col}
+      data-seat-state={seat.status}
+      aria-label={`${hall.name} Fila ${seat.row} Asiento ${seat.col} ${seat.status === 'occupied' ? 'Ocupado' : 'Disponible'}`}
+      aria-pressed={seat.status === 'occupied'}
+      className={`flex-1 min-w-[1rem] max-w-[1.75rem] aspect-square p-0 rounded-t-[0.5rem] rounded-b-[2px] text-[8px] font-medium leading-none transition hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${seat.status === 'occupied' ? 'seat--occupied text-white' : 'seat--available text-slate-950'}`}
+      onMouseEnter={() => setInspector(describeSeat(hall, seat))}
+      onClick={() => {
+        const nextStatus = seat.status === 'occupied' ? 'available' : 'occupied';
+        setHallStates(current => current.map(entry =>
+          entry.hall.id === hall.id ? { ...entry, seats: toggleSeat(entry.seats, seat.id) } : entry
+        ));
+        setInspector(describeSeat(hall, { ...seat, status: nextStatus }));
+      }}
+    >
+      {seat.col}
+    </button>
+  );
+
   return hallStates.map(({ hall, seats }, index) =>
     createPortal(
-      seats.map(seat => (
-        <button
-          key={seat.id}
-          type="button"
-          data-seat-id={seat.id}
-          data-hall-id={hall.id}
-          data-row={seat.row}
-          data-col={seat.col}
-          data-seat-state={seat.status}
-          aria-label={`${hall.name} Fila ${seat.row} Asiento ${seat.col} ${seat.status === 'occupied' ? 'Ocupado' : 'Disponible'}`}
-          aria-pressed={seat.status === 'occupied'}
-          className={`w-full ${hall.seatHeight} rounded-xs transition-colors duration-state-change ease-state-change hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-surface ${seat.status === 'occupied' ? 'seat--occupied' : 'seat--available'}`}
-          onMouseEnter={() => setInspector(describeSeat(hall, seat))}
-          onClick={() => {
-            const nextStatus = seat.status === 'occupied' ? 'available' : 'occupied';
-            setHallStates(current => current.map(entry =>
-              entry.hall.id === hall.id ? { ...entry, seats: toggleSeat(entry.seats, seat.id) } : entry
-            ));
-            setInspector(describeSeat(hall, { ...seat, status: nextStatus }));
-          }}
-        />
-      )),
+      Array.from({ length: hall.rows }, (_, rowIndex) => {
+        const rowSeats = seats.slice(rowIndex * hall.cols, (rowIndex + 1) * hall.cols);
+        const row = rowSeats[0].row;
+
+        return (
+          <div key={row} className="flex items-center justify-[safe_center] gap-0.5">
+            <span className="w-3 shrink-0 text-[10px] font-mono text-slate-400" aria-hidden="true">{row}</span>
+            {rowSeats.map(seat => (
+              <Fragment key={seat.id}>
+                {renderSeat(hall, seat)}
+                {aisles[hall.id].includes(seat.col) && <span className="w-2 shrink-0" aria-hidden="true" />}
+              </Fragment>
+            ))}
+          </div>
+        );
+      }),
       elements.maps[index],
       hall.id
     )

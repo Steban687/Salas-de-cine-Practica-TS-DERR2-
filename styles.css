@@ -18,10 +18,6 @@ body {
   margin: 0;
 }
 
-button {
-  font: inherit;
-}
-
 .app {
   width: min(100% - 2rem, 56rem);
   margin: 0 auto;
