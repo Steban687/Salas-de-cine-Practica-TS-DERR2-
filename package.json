@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "dev": "vite --open /react.html",
+    "dev": "vite --open /",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
@@ -12,6 +12,9 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^6.3.5"
   }

@@ -103,14 +103,6 @@ button {
   outline-offset: 2px;
 }
 
-.seat--available {
-  background: #56c2a8;
-}
-
-.seat--occupied {
-  background: #f07474;
-}
-
 .hall__hint {
   margin: 1.25rem 0 0;
   font-size: 0.875rem;

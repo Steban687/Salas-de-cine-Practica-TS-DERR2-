@@ -1,3 +1,5 @@
+import "./index.css"
+import './seat-colors.css';
 import { useState } from 'react';
 import { createSeats, getOccupancy, toggleSeat } from './logic.ts';
 import type { Hall, Seat } from './logic.ts';
@@ -5,7 +7,6 @@ import type { Hall, Seat } from './logic.ts';
 export function HallSeats({ hall }: { hall: Hall }) {
   const [seats, setSeats] = useState<Seat[]>(() => createSeats(hall));
   const occupancy = getOccupancy(seats);
-
   return (
     <section className="hall">
       <header className="hall__header">
@@ -25,9 +26,9 @@ export function HallSeats({ hall }: { hall: Hall }) {
       >
         {seats.map(seat => (
           <button
-            key={seat.id}
+            className={`seat ${seat.status === 'occupied' ? 'seat--occupied' : 'seat--available'}`}
+            key={seat.id} 
             type="button"
-            className={`seat seat--${seat.status}`}
             aria-label={`Fila ${seat.row}, butaca ${seat.col}, ${
               seat.status === 'occupied' ? 'ocupada' : 'disponible'
             }`}

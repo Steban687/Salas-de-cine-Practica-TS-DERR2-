@@ -1,15 +1,15 @@
 # Salas-de-cine-Practica-TS-DERR2-
 
-## Vista React de butacas
+## Salas de cine con React
 
-La lógica de salas y butacas está en `logic.ts`; el componente reutilizable `HallSeats` está en `logic.tsx`. Para iniciar la demostración con la sala de ejemplo:
+La página principal conserva el diseño original y utiliza React para gestionar las butacas de las cinco salas, sus contadores y controles. La lógica de butacas está en `logic.ts` y los colores compartidos en `seat-colors.css`.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Vite abre `react.html`. Para generar ambas vistas (la página original y la demostración React):
+Vite abre la página principal (`index.html`). La demostración individual sigue disponible en `/react.html`. Para generar ambas vistas:
 
 ```bash
 npm run build

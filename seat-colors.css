@@ -1,0 +1,7 @@
+.seat--available {
+  background: #00f5a0;
+}
+
+.seat--occupied {
+  background: #a855f7;
+}
